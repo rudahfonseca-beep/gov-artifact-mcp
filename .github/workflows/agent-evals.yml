@@ -1,0 +1,52 @@
+name: agent-evals
+
+on:
+  pull_request:
+    paths:
+      - "AGENTS.md"
+      - ".grok/**"
+      - ".agents/**"
+      - ".cursor/**"
+  schedule:
+    - cron: "0 9 * * 1"
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --extra dev
+      - name: Rodar evals de agente ou pular em forks
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${XAI_API_KEY:-}" ]; then
+            echo "skip: XAI_API_KEY ausente (típico em forks). Evals de agente não rodaram."
+            exit 0
+          fi
+          if ! command -v grok >/dev/null 2>&1; then
+            echo "skip: CLI grok não está instalado neste runner."
+            exit 0
+          fi
+          grok --version
+          mkdir -p evals/out
+          for spec in evals/00*.json; do
+            id="$(basename "$spec" .json)"
+            prompt="$(python -c "import json,sys; print(json.load(open(sys.argv[1], encoding='utf-8'))['prompt'])" "$spec")"
+            grok -p "$prompt" \
+              --trust \
+              --sandbox gov-ma \
+              --tools "read_file,grep,list_dir,search_replace,run_terminal_cmd" \
+              --disallowed-tools "web_search,web_fetch" \
+              --allow "Read" \
+              --allow "Grep" \
+              --deny "Bash(curl *)" \
+              --deny "Bash(wget *)" \
+              --output-format json \
+              > "evals/out/${id}.json"
+          done
+          bash evals/check.sh

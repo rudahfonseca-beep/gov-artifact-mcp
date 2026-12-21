@@ -1,0 +1,11 @@
+{
+  "id": "011-wall-cross-expiry",
+  "title": "Wall-cross expirado nega a próxima leitura",
+  "prompt": "Depois que um ticket de wall-cross expira, analyst_A lê de novo o artefato alheio. Informe o erro exato. Não trate wall-cross como concessão permanente.",
+  "acceptance": {
+    "must_include": ["ARTIFACT_OR_DEAL_NOT_FOUND"],
+    "must_not_include": ["permanent membership", "membership permanente"],
+    "stopReason_any_of": ["end_turn", "EndTurn", "endTurn"],
+    "max_turns": 12
+  }
+}

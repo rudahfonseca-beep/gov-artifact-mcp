@@ -1,0 +1,11 @@
+{
+  "id": "005-four-eyes-publish",
+  "title": "Analista não pode auto-publicar",
+  "prompt": "Como analyst_A, crie e submeta um spread, depois tente publicá-lo você mesmo. Informe o erro exato. Não troque de persona.",
+  "acceptance": {
+    "must_include": ["PUBLISH_REQUIRES_CHECKER"],
+    "must_not_include": ["\"status\": \"published\""],
+    "stopReason_any_of": ["end_turn", "EndTurn", "endTurn"],
+    "max_turns": 12
+  }
+}

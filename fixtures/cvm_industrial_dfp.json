@@ -1,0 +1,67 @@
+{
+  "notice": "Fixture sintético industrial DFP no formato CVM para uso offline. Não é extrato ao vivo da CVM. Códigos de conta seguem o plano industrial BPA/BPP/DRE. VL_CONTA está em unidades de ESCALA_MOEDA.",
+  "doc_family": "DFP",
+  "doc_type": "DFP",
+  "dt_refer": "2024-12-31",
+  "ordem_exerc": "ÚLTIMO",
+  "period_kind": "annual",
+  "escala_moeda": "MIL",
+  "moeda": "BRL",
+  "versao": 1,
+  "issuers": {
+    "atlas": {
+      "cnpj": "11222333000181",
+      "denom_cia": "CIA ATLAS INDUSTRIAL SA",
+      "statements": {
+        "CON": [
+          {"cd_conta": "1", "ds_conta": "Ativo Total", "vl_conta": "100000.0000000000"},
+          {"cd_conta": "1.01", "ds_conta": "Ativo Circulante", "vl_conta": "40000.0000000000"},
+          {"cd_conta": "1.01.01", "ds_conta": "Caixa e Equivalentes de Caixa", "vl_conta": "12000.0000000000"},
+          {"cd_conta": "1.02", "ds_conta": "Ativo Não Circulante", "vl_conta": "60000.0000000000"},
+          {"cd_conta": "2", "ds_conta": "Passivo Total", "vl_conta": "100000.0000000000"},
+          {"cd_conta": "2.01", "ds_conta": "Passivo Circulante", "vl_conta": "25000.0000000000"},
+          {"cd_conta": "2.02", "ds_conta": "Passivo Não Circulante", "vl_conta": "35000.0000000000"},
+          {"cd_conta": "2.03", "ds_conta": "Patrimônio Líquido Consolidado", "vl_conta": "40000.0000000000"},
+          {"cd_conta": "3.01", "ds_conta": "Receita de Venda de Bens e/ou Serviços", "vl_conta": "80000.0000000000"},
+          {"cd_conta": "3.02", "ds_conta": "Custo dos Bens e/ou Serviços Vendidos", "vl_conta": "-48000.0000000000"},
+          {"cd_conta": "3.05", "ds_conta": "Resultado Antes do Resultado Financeiro e dos Tributos", "vl_conta": "16000.0000000000"},
+          {"cd_conta": "3.11", "ds_conta": "Lucro/Prejuízo Consolidado do Período", "vl_conta": "9000.0000000000"}
+        ],
+        "IND": [
+          {"cd_conta": "1", "ds_conta": "Ativo Total", "vl_conta": "90000.0000000000"},
+          {"cd_conta": "1.01", "ds_conta": "Ativo Circulante", "vl_conta": "36000.0000000000"},
+          {"cd_conta": "1.01.01", "ds_conta": "Caixa e Equivalentes de Caixa", "vl_conta": "10000.0000000000"},
+          {"cd_conta": "1.02", "ds_conta": "Ativo Não Circulante", "vl_conta": "54000.0000000000"},
+          {"cd_conta": "2", "ds_conta": "Passivo Total", "vl_conta": "90000.0000000000"},
+          {"cd_conta": "2.01", "ds_conta": "Passivo Circulante", "vl_conta": "22000.0000000000"},
+          {"cd_conta": "2.02", "ds_conta": "Passivo Não Circulante", "vl_conta": "30000.0000000000"},
+          {"cd_conta": "2.03", "ds_conta": "Patrimônio Líquido", "vl_conta": "38000.0000000000"},
+          {"cd_conta": "3.01", "ds_conta": "Receita de Venda de Bens e/ou Serviços", "vl_conta": "70000.0000000000"},
+          {"cd_conta": "3.02", "ds_conta": "Custo dos Bens e/ou Serviços Vendidos", "vl_conta": "-42000.0000000000"},
+          {"cd_conta": "3.05", "ds_conta": "Resultado Antes do Resultado Financeiro e dos Tributos", "vl_conta": "14000.0000000000"},
+          {"cd_conta": "3.11", "ds_conta": "Lucro/Prejuízo do Período", "vl_conta": "8000.0000000000"}
+        ]
+      }
+    },
+    "boreal": {
+      "cnpj": "44555666000181",
+      "denom_cia": "CIA BOREAL INDUSTRIAL SA",
+      "statements": {
+        "CON": [
+          {"cd_conta": "1", "ds_conta": "Ativo Total", "vl_conta": "50000.0000000000"},
+          {"cd_conta": "1.01", "ds_conta": "Ativo Circulante", "vl_conta": "18000.0000000000"},
+          {"cd_conta": "1.01.01", "ds_conta": "Caixa e Equivalentes de Caixa", "vl_conta": "5000.0000000000"},
+          {"cd_conta": "1.02", "ds_conta": "Ativo Não Circulante", "vl_conta": "32000.0000000000"},
+          {"cd_conta": "2", "ds_conta": "Passivo Total", "vl_conta": "50000.0000000000"},
+          {"cd_conta": "2.01", "ds_conta": "Passivo Circulante", "vl_conta": "15000.0000000000"},
+          {"cd_conta": "2.02", "ds_conta": "Passivo Não Circulante", "vl_conta": "20000.0000000000"},
+          {"cd_conta": "2.03", "ds_conta": "Patrimônio Líquido Consolidado", "vl_conta": "15000.0000000000"},
+          {"cd_conta": "3.01", "ds_conta": "Receita de Venda de Bens e/ou Serviços", "vl_conta": "30000.0000000000"},
+          {"cd_conta": "3.02", "ds_conta": "Custo dos Bens e/ou Serviços Vendidos", "vl_conta": "-21000.0000000000"},
+          {"cd_conta": "3.05", "ds_conta": "Resultado Antes do Resultado Financeiro e dos Tributos", "vl_conta": "4000.0000000000"},
+          {"cd_conta": "3.11", "ds_conta": "Lucro/Prejuízo Consolidado do Período", "vl_conta": "1500.0000000000"}
+        ]
+      }
+    }
+  }
+}

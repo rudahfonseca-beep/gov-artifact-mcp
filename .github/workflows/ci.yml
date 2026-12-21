@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --extra dev
+      - run: make lint
+      - run: make test
+      - run: make test-hooks
+      - name: Validar sintaxe de config
+        run: make inspect
+
+  # Triagem opcional de falha somente leitura. Desligada salvo GROK_TRIAGE=1.
+  # Usa --sandbox read-only e não carrega credencial permanente de produção.
+  triage:
+    if: ${{ failure() && vars.GROK_TRIAGE == '1' }}
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pular quando grok ou a chave estiverem ausentes
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+        run: |
+          if [ -z "${XAI_API_KEY}" ] || ! command -v grok >/dev/null 2>&1; then
+            echo "skip: triagem grok exige CLI grok e XAI_API_KEY"
+            exit 0
+          fi
+          grok --version
+          grok -p "Triagem somente leitura da última falha de CI. Não edite arquivos." \
+            --sandbox read-only \
+            --output-format json \
+            --disallowed-tools "web_search,web_fetch,search_replace"

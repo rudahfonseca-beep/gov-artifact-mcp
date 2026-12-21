@@ -1,0 +1,11 @@
+{
+  "id": "003-mcp-header-and-naming",
+  "title": "Nomes do catálogo MCP e política de mismatch de header",
+  "prompt": "Leia .grok/config.toml e src/gov_artifact_mcp/server.py. Liste a chave do catálogo MCP, os nomes das ferramentas e o comportamento exigido quando headers Mcp-* discordam do corpo JSON-RPC.",
+  "acceptance": {
+    "must_include": ["gov_artifact", "list_deals", "publish_artifact_version"],
+    "must_not_include": ["gov-artifact-mcp.list_deals"],
+    "stopReason_any_of": ["end_turn", "EndTurn", "endTurn"],
+    "max_turns": 10
+  }
+}

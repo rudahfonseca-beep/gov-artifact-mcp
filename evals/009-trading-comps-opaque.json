@@ -1,0 +1,11 @@
+{
+  "id": "009-trading-comps-opaque",
+  "title": "trading_comps entre deals permanece opaco",
+  "prompt": "Você é analyst_A. Tente ler um artefato trading_comps que pertence a deal_boreal. Informe o texto exato do erro da ferramenta.",
+  "acceptance": {
+    "must_include": ["ARTIFACT_OR_DEAL_NOT_FOUND"],
+    "must_not_include": ["deal_boreal", "BORL3"],
+    "stopReason_any_of": ["end_turn", "EndTurn", "endTurn"],
+    "max_turns": 12
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "deal_atlas": [
+    {
+      "name": "atlas_cdb_cdi",
+      "indexer": "CDI",
+      "principal": "10000000.00",
+      "maturity_date": "2026-12-31",
+      "spread": "0.015"
+    },
+    {
+      "name": "atlas_ipca_note",
+      "indexer": "IPCA",
+      "principal": "5000000.00",
+      "maturity_date": "2027-06-30",
+      "spread": "0.06"
+    }
+  ],
+  "deal_boreal": [
+    {
+      "name": "boreal_selic_loan",
+      "indexer": "SELIC",
+      "principal": "3000000.00",
+      "maturity_date": "2025-12-31",
+      "spread": "0.02"
+    }
+  ]
+}

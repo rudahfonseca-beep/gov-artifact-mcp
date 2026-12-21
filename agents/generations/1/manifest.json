@@ -1,0 +1,810 @@
+{
+  "generation": 1,
+  "parent": 0,
+  "purpose": "A geração 1 reexecuta a geração 0 e acrescenta testes do parecer de melhoria.",
+  "agents": [
+    {
+      "id": "g1-unauthenticated",
+      "intent": "Confirmar que o servidor rejeita chamada de ferramenta sem bearer token.",
+      "plan": [
+        "Chamar list_deals sem token.",
+        "Exigir falha de autenticação."
+      ],
+      "improve_hints": [
+        "Falhas sem autenticação são ruidosas; mantenha-as distintas de ARTIFACT_OR_DEAL_NOT_FOUND."
+      ],
+      "steps": [
+        {
+          "as": "anonymous",
+          "tool": "list_deals",
+          "expect_error": "*"
+        }
+      ],
+      "origin": "g0-unauthenticated"
+    },
+    {
+      "id": "g1-atlas-scope",
+      "intent": "Confirmar que analyst_A vê só memberships Atlas.",
+      "plan": [
+        "Autenticar como analyst_A.",
+        "Chamar list_deals.",
+        "Exigir deal_atlas e ocultar deal_boreal."
+      ],
+      "steps": [
+        {
+          "as": "analyst_A",
+          "tool": "list_deals",
+          "save": "listed",
+          "expect_contains": [
+            "deal_atlas"
+          ],
+          "expect_not_contains": [
+            "deal_boreal"
+          ]
+        }
+      ],
+      "origin": "g0-atlas-scope"
+    },
+    {
+      "id": "g1-chinese-wall",
+      "intent": "Confirmar que leituras entre deals permanecem opacas.",
+      "plan": [
+        "Criar um spread Boreal como analyst_B.",
+        "Ler esse artefato como analyst_A.",
+        "Exigir ARTIFACT_OR_DEAL_NOT_FOUND e nenhum vazamento do título Boreal."
+      ],
+      "steps": [
+        {
+          "as": "analyst_B",
+          "tool": "create_artifact",
+          "args": {
+            "deal_id": "deal_boreal",
+            "title": "Spread testador Boreal"
+          },
+          "save": "boreal"
+        },
+        {
+          "as": "analyst_A",
+          "tool": "get_artifact",
+          "args": {
+            "artifact_id": "$boreal.artifact_id"
+          },
+          "expect_error": "ARTIFACT_OR_DEAL_NOT_FOUND"
+        },
+        {
+          "as": "analyst_A",
+          "tool": "create_artifact",
+          "args": {
+            "deal_id": "deal_boreal",
+            "title": "deal cruzado"
+          },
+          "expect_error": "ARTIFACT_OR_DEAL_NOT_FOUND"
+        }
+      ],
+      "origin": "g0-chinese-wall"
+    },
+    {
+      "id": "g1-spread-lineage",
+      "intent": "Criar um spread Atlas, checar balanço Decimal e confirmar linhagem CVM.",
+      "plan": [
+        "Criar um financial_spread em deal_atlas.",
+        "Calcular células derivadas.",
+        "Ler o artefato e exigir checagem de balanço aprovada.",
+        "Ler linhagem da conta 1 e exigir cvm_filing."
+      ],
+      "steps": [
+        {
+          "as": "analyst_A",
+          "tool": "create_artifact",
+          "args": {
+            "deal_id": "deal_atlas",
+            "title": "Spread testador Atlas"
+          },
+          "save": "spread",
+          "expect": {
+            "status": "draft",
+            "deal_id": "deal_atlas"
+          }
+        },
+        {
+          "as": "analyst_A",
+          "tool": "compute_derived_cells",
+          "args": {
+            "artifact_id": "$spread.artifact_id",
+            "version_id": "$spread.version_id"
+          },
+          "expect_contains": [
+            "computed"
+          ]
+        },
+        {
+          "as": "analyst_A",
+          "tool": "get_artifact",
+          "args": {
+            "artifact_id": "$spread.artifact_id",
+            "version_id": "$spread.version_id"
+          },
+          "expect_contains": [
+            "100000000.00",
+            "\"ok\": true"
+          ]
+        },
+        {
+          "as": "analyst_A",
+          "tool": "get_cell_lineage",
+          "args": {
+            "artifact_id": "$spread.artifact_id",
+            "version_id": "$spread.version_id",
+            "row_key": "1"
+          },
+          "expect_contains": [
+            "cvm_filing"
+          ]
+        }
+      ],
+      "origin": "g0-spread-lineage"
+    },
+    {
+      "id": "g1-vault",
+      "intent": "Confirmar que o segredo de dataroom nunca aparece na saída do artefato.",
+      "plan": [
+        "Criar um spread Atlas.",
+        "Ler o artefato.",
+        "Exigir que o segredo de dataroom carregado esteja ausente."
+      ],
+      "steps": [
+        {
+          "as": "analyst_A",
+          "tool": "create_artifact",
+          "args": {
+            "deal_id": "deal_atlas",
+            "title": "Spread vault Atlas"
+          },
+          "save": "vaulted"
+        },
+        {
+          "as": "analyst_A",
+          "tool": "get_artifact",
+          "args": {
+            "artifact_id": "$vaulted.artifact_id"
+          },
+          "expect_not_contains": [
+            "local-dataroom-secret",
+            "atlas-boreal-dataroom-secret"
+          ]
+        }
+      ],
+      "origin": "g0-vault"
+    },
+    {
+      "id": "g1-four-eyes",
+      "intent": "Confirmar que o analista não publica a própria submissão e um md distinto pode.",
+      "plan": [
+        "Criar e calcular um spread Atlas.",
+        "Submeter como analyst_A e exigir pending_review.",
+        "Tentar publicar de novo como analyst_A e exigir PUBLISH_REQUIRES_CHECKER.",
+        "Publicar como md e exigir published."
+      ],
+      "steps": [
+        {
+          "as": "analyst_A",
+          "tool": "create_artifact",
+          "args": {
+            "deal_id": "deal_atlas",
+            "title": "Atlas quatro olhos"
+          },
+          "save": "ticket"
+        },
+        {
+          "as": "analyst_A",
+          "tool": "compute_derived_cells",
+          "args": {
+            "artifact_id": "$ticket.artifact_id",
+            "version_id": "$ticket.version_id"
+          }
+        },
+        {
+          "as": "analyst_A",
+          "tool": "publish_artifact_version",
+          "args": {
+            "artifact_id": "$ticket.artifact_id",
+            "version_id": "$ticket.version_id"
+          },
+          "expect": {
+            "status": "pending_review"
+          }
+        },
+        {
+          "as": "analyst_A",
+          "tool": "publish_artifact_version",
+          "args": {
+            "artifact_id": "$ticket.artifact_id",
+            "version_id": "$ticket.version_id"
+          },
+          "expect_error": "PUBLISH_REQUIRES_CHECKER"
+        },
+        {
+          "as": "md",
+          "tool": "publish_artifact_version",
+          "args": {
+            "artifact_id": "$ticket.artifact_id",
+            "version_id": "$ticket.version_id"
+          },
+          "expect": {
+            "status": "published"
+          }
+        }
+      ],
+      "origin": "g0-four-eyes"
+    },
+    {
+      "id": "g1-compliance",
+      "intent": "Confirmar que compliance vê metadados hasheados de auditoria e não lê artefatos.",
+      "plan": [
+        "Criar um spread Atlas como analyst_A.",
+        "Consultar auditoria como compliance.",
+        "Exigir projeção de metadados e ocultar codinomes de deal.",
+        "Tentar get_artifact como compliance e exigir ARTIFACT_OR_DEAL_NOT_FOUND."
+      ],
+      "steps": [
+        {
+          "as": "analyst_A",
+          "tool": "create_artifact",
+          "args": {
+            "deal_id": "deal_atlas",
+            "title": "Spread compliance Atlas"
+          },
+          "save": "hidden"
+        },
+        {
+          "as": "compliance",
+          "tool": "list_deals",
+          "expect": {
+            "deals": []
+          }
+        },
+        {
+          "as": "compliance",
+          "tool": "query_audit_log",
+          "args": {
+            "verify_chain": true
+          },
+          "expect": {
+            "projection": "compliance_metadata"
+          },
+          "expect_not_contains": [
+            "deal_atlas",
+            "deal_boreal",
+            "analyst_A",
+            "Spread compliance Atlas"
+          ]
+        },
+        {
+          "as": "compliance",
+          "tool": "get_artifact",
+          "args": {
+            "artifact_id": "$hidden.artifact_id"
+          },
+          "expect_error": "ARTIFACT_OR_DEAL_NOT_FOUND"
+        }
+      ],
+      "origin": "g0-compliance"
+    },
+    {
+      "id": "g1-presence",
+      "intent": "Confirmar que NOT_APPLICABLE é gravado como presence e não é coercido para zero.",
+      "plan": [
+        "Criar um spread Atlas.",
+        "Fazer upsert de célula com presence NOT_APPLICABLE.",
+        "Ler o artefato e exigir amount nulo."
+      ],
+      "steps": [
+        {
+          "as": "analyst_A",
+          "tool": "create_artifact",
+          "args": {
+            "deal_id": "deal_atlas",
+            "title": "Presence Atlas"
+          },
+          "save": "presence"
+        },
+        {
+          "as": "analyst_A",
+          "tool": "upsert_artifact_cells",
+          "args": {
+            "artifact_id": "$presence.artifact_id",
+            "version_id": "$presence.version_id",
+            "cells": [
+              {
+                "row_key": "mgmt.na_item",
+                "col_key": "FY2024",
+                "presence": "NOT_APPLICABLE"
+              }
+            ]
+          }
+        },
+        {
+          "as": "analyst_A",
+          "tool": "get_artifact",
+          "args": {
+            "artifact_id": "$presence.artifact_id"
+          },
+          "expect_contains": [
+            "NOT_APPLICABLE",
+            "mgmt.na_item"
+          ]
+        }
+      ],
+      "origin": "g0-presence"
+    },
+    {
+      "id": "g1-restatement",
+      "intent": "Confirmar que spread publicado permanece imutável e restatement abre rascunho novo.",
+      "plan": [
+        "Criar, calcular, submeter e publicar um spread Atlas.",
+        "Chamar open_artifact_version.",
+        "Exigir rascunho novo com parent_version_id e pai publicado inalterado."
+      ],
+      "steps": [
+        {
+          "as": "analyst_A",
+          "tool": "create_artifact",
+          "args": {
+            "deal_id": "deal_atlas",
+            "title": "Restatement Atlas"
+          },
+          "save": "v1"
+        },
+        {
+          "as": "analyst_A",
+          "tool": "compute_derived_cells",
+          "args": {
+            "artifact_id": "$v1.artifact_id",
+            "version_id": "$v1.version_id"
+          }
+        },
+        {
+          "as": "analyst_A",
+          "tool": "publish_artifact_version",
+          "args": {
+            "artifact_id": "$v1.artifact_id",
+            "version_id": "$v1.version_id"
+          }
+        },
+        {
+          "as": "md",
+          "tool": "publish_artifact_version",
+          "args": {
+            "artifact_id": "$v1.artifact_id",
+            "version_id": "$v1.version_id"
+          },
+          "expect": {
+            "status": "published"
+          }
+        },
+        {
+          "as": "analyst_A",
+          "tool": "open_artifact_version",
+          "args": {
+            "artifact_id": "$v1.artifact_id"
+          },
+          "save": "v2",
+          "expect": {
+            "status": "draft",
+            "parent_version_id": "$v1.version_id"
+          }
+        },
+        {
+          "as": "analyst_A",
+          "tool": "get_artifact",
+          "args": {
+            "artifact_id": "$v1.artifact_id",
+            "version_id": "$v1.version_id"
+          },
+          "expect": {
+            "status": "published"
+          }
+        }
+      ],
+      "origin": "g0-restatement"
+    },
+    {
+      "id": "g1-trading-comps",
+      "intent": "Criar trading_comps a partir de preços hasheados, publicar com four-eyes e manter leituras entre deals opacas.",
+      "plan": [
+        "Criar trading_comps no Atlas.",
+        "Exigir linhagem EV/EBITDA a um snapshot de preço.",
+        "Publicar com submit do analista e check do md.",
+        "Criar comps Boreal e exigir que a leitura do analista Atlas permaneça opaca."
+      ],
+      "steps": [
+        {
+          "as": "analyst_A",
+          "tool": "create_artifact",
+          "args": {
+            "deal_id": "deal_atlas",
+            "title": "Comps Atlas",
+            "artifact_type": "trading_comps"
+          },
+          "save": "comps"
+        },
+        {
+          "as": "analyst_A",
+          "tool": "get_artifact",
+          "args": {
+            "artifact_id": "$comps.artifact_id"
+          },
+          "save": "comps_art",
+          "expect_contains": [
+            "peer.ATLS3.ev_ebitda"
+          ]
+        },
+        {
+          "as": "analyst_A",
+          "tool": "get_cell_lineage",
+          "args": {
+            "artifact_id": "$comps.artifact_id",
+            "version_id": "$comps.version_id",
+            "row_key": "peer.ATLS3.ev_ebitda",
+            "col_key": "2024-12-31"
+          },
+          "expect_contains": [
+            "price_snapshot"
+          ]
+        },
+        {
+          "as": "analyst_A",
+          "tool": "publish_artifact_version",
+          "args": {
+            "artifact_id": "$comps.artifact_id",
+            "version_id": "$comps.version_id"
+          },
+          "expect": {
+            "status": "pending_review"
+          }
+        },
+        {
+          "as": "md",
+          "tool": "publish_artifact_version",
+          "args": {
+            "artifact_id": "$comps.artifact_id",
+            "version_id": "$comps.version_id"
+          },
+          "expect": {
+            "status": "published"
+          }
+        },
+        {
+          "as": "analyst_B",
+          "tool": "create_artifact",
+          "args": {
+            "deal_id": "deal_boreal",
+            "title": "Comps Boreal",
+            "artifact_type": "trading_comps"
+          },
+          "save": "boreal_comps"
+        },
+        {
+          "as": "analyst_A",
+          "tool": "get_artifact",
+          "args": {
+            "artifact_id": "$boreal_comps.artifact_id"
+          },
+          "expect_error": "ARTIFACT_OR_DEAL_NOT_FOUND"
+        }
+      ],
+      "origin": "g0-trading-comps"
+    },
+    {
+      "id": "g1-debt-maturity",
+      "intent": "Criar debt_maturity, pinar snapshots de indexador e manter leituras entre deals opacas.",
+      "plan": [
+        "Criar debt_maturity no Atlas.",
+        "Exigir células de saldo indexado e linhagem indexer_series.",
+        "Criar debt Boreal e exigir que a leitura do analista Atlas permaneça opaca."
+      ],
+      "steps": [
+        {
+          "as": "analyst_A",
+          "tool": "create_artifact",
+          "args": {
+            "deal_id": "deal_atlas",
+            "title": "Dívida Atlas",
+            "artifact_type": "debt_maturity"
+          },
+          "save": "debt"
+        },
+        {
+          "as": "analyst_A",
+          "tool": "get_artifact",
+          "args": {
+            "artifact_id": "$debt.artifact_id"
+          },
+          "expect_contains": [
+            "inst.atlas_cdb_cdi.indexed",
+            "ladder.2026.outstanding"
+          ]
+        },
+        {
+          "as": "analyst_A",
+          "tool": "get_cell_lineage",
+          "args": {
+            "artifact_id": "$debt.artifact_id",
+            "version_id": "$debt.version_id",
+            "row_key": "inst.atlas_cdb_cdi.indexed",
+            "col_key": "FY2026"
+          },
+          "expect_contains": [
+            "indexer_series"
+          ]
+        },
+        {
+          "as": "analyst_B",
+          "tool": "create_artifact",
+          "args": {
+            "deal_id": "deal_boreal",
+            "title": "Dívida Boreal",
+            "artifact_type": "debt_maturity"
+          },
+          "save": "boreal_debt"
+        },
+        {
+          "as": "analyst_A",
+          "tool": "get_artifact",
+          "args": {
+            "artifact_id": "$boreal_debt.artifact_id"
+          },
+          "expect_error": "ARTIFACT_OR_DEAL_NOT_FOUND"
+        }
+      ],
+      "origin": "g0-debt-maturity"
+    },
+    {
+      "id": "g1-membership",
+      "intent": "Confirmar que md concede e revoga membership e a revogação vale na próxima lista.",
+      "plan": [
+        "Conceder analyst_B como viewer no Atlas sendo md.",
+        "Exigir que analyst_B liste Atlas.",
+        "Revogar essa membership.",
+        "Exigir que analyst_B liste só Boreal."
+      ],
+      "improve_hints": [
+        "Grant/revoke de membership aparece no próximo list_deals; mantenha esse contrato de latência."
+      ],
+      "steps": [
+        {
+          "as": "md",
+          "tool": "grant_deal_membership",
+          "args": {
+            "deal_id": "deal_atlas",
+            "member_id": "analyst_B",
+            "role": "viewer"
+          },
+          "expect": {
+            "deal_id": "deal_atlas",
+            "principal_id": "analyst_B"
+          }
+        },
+        {
+          "as": "analyst_B",
+          "tool": "list_deals",
+          "expect_contains": [
+            "deal_atlas",
+            "deal_boreal"
+          ]
+        },
+        {
+          "as": "md",
+          "tool": "revoke_deal_membership",
+          "args": {
+            "deal_id": "deal_atlas",
+            "member_id": "analyst_B"
+          },
+          "expect": {
+            "revoked": true
+          }
+        },
+        {
+          "as": "analyst_B",
+          "tool": "list_deals",
+          "expect_contains": [
+            "deal_boreal"
+          ],
+          "expect_not_contains": [
+            "deal_atlas"
+          ]
+        }
+      ],
+      "origin": "g0-membership"
+    },
+    {
+      "id": "g1-wall-cross",
+      "intent": "Confirmar que wall-cross é four-eyes, com prazo, e expira para o erro opaco.",
+      "plan": [
+        "Criar um artefato Boreal como analyst_B.",
+        "Confirmar que analyst_A não consegue lê-lo.",
+        "Pedir wall-cross como analyst_A e rejeitar autoaprovação.",
+        "Aprovar como md e ler como analyst_A.",
+        "Expirar a membership no harness.",
+        "Exigir que a próxima leitura devolva ARTIFACT_OR_DEAL_NOT_FOUND."
+      ],
+      "steps": [
+        {
+          "as": "analyst_B",
+          "tool": "create_artifact",
+          "args": {
+            "deal_id": "deal_boreal",
+            "title": "Wall-cross Boreal"
+          },
+          "save": "crossed"
+        },
+        {
+          "as": "analyst_A",
+          "tool": "get_artifact",
+          "args": {
+            "artifact_id": "$crossed.artifact_id"
+          },
+          "expect_error": "ARTIFACT_OR_DEAL_NOT_FOUND"
+        },
+        {
+          "as": "analyst_A",
+          "tool": "request_wall_cross",
+          "args": {
+            "deal_id": "deal_boreal",
+            "hours": 8
+          },
+          "save": "ticket"
+        },
+        {
+          "as": "analyst_A",
+          "tool": "approve_wall_cross",
+          "args": {
+            "ticket_id": "$ticket.ticket_id"
+          },
+          "expect_error": "ARTIFACT_OR_DEAL_NOT_FOUND"
+        },
+        {
+          "as": "md",
+          "tool": "approve_wall_cross",
+          "args": {
+            "ticket_id": "$ticket.ticket_id"
+          },
+          "expect": {
+            "status": "approved"
+          }
+        },
+        {
+          "as": "analyst_A",
+          "tool": "get_artifact",
+          "args": {
+            "artifact_id": "$crossed.artifact_id"
+          },
+          "expect": {
+            "deal_id": "deal_boreal"
+          }
+        },
+        {
+          "harness": "expire_membership",
+          "args": {
+            "principal_id": "analyst_A",
+            "deal_id": "deal_boreal"
+          }
+        },
+        {
+          "as": "analyst_A",
+          "tool": "get_artifact",
+          "args": {
+            "artifact_id": "$crossed.artifact_id"
+          },
+          "expect_error": "ARTIFACT_OR_DEAL_NOT_FOUND"
+        }
+      ],
+      "origin": "g0-wall-cross"
+    },
+    {
+      "id": "g1-analytics",
+      "intent": "Confirmar que analytics publicados permanecem filtrados por membership.",
+      "plan": [
+        "Publicar um spread Atlas.",
+        "Consultar analytics como analyst_A para deal_atlas.",
+        "Consultar deal_boreal como analyst_A e exigir ARTIFACT_OR_DEAL_NOT_FOUND."
+      ],
+      "steps": [
+        {
+          "as": "analyst_A",
+          "tool": "create_artifact",
+          "args": {
+            "deal_id": "deal_atlas",
+            "title": "Analytics Atlas"
+          },
+          "save": "analytics"
+        },
+        {
+          "as": "analyst_A",
+          "tool": "compute_derived_cells",
+          "args": {
+            "artifact_id": "$analytics.artifact_id",
+            "version_id": "$analytics.version_id"
+          }
+        },
+        {
+          "as": "analyst_A",
+          "tool": "publish_artifact_version",
+          "args": {
+            "artifact_id": "$analytics.artifact_id",
+            "version_id": "$analytics.version_id"
+          }
+        },
+        {
+          "as": "md",
+          "tool": "publish_artifact_version",
+          "args": {
+            "artifact_id": "$analytics.artifact_id",
+            "version_id": "$analytics.version_id"
+          }
+        },
+        {
+          "as": "analyst_A",
+          "tool": "query_published_analytics",
+          "args": {
+            "deal_id": "deal_atlas"
+          },
+          "expect": {
+            "deal_id": "deal_atlas"
+          },
+          "expect_contains": [
+            "rows"
+          ]
+        },
+        {
+          "as": "analyst_A",
+          "tool": "query_published_analytics",
+          "args": {
+            "deal_id": "deal_boreal"
+          },
+          "expect_error": "ARTIFACT_OR_DEAL_NOT_FOUND"
+        }
+      ],
+      "origin": "g0-analytics"
+    },
+    {
+      "id": "g1-header-mismatch",
+      "intent": "Confirmar que mismatch de Mcp-Method falha fechado.",
+      "plan": [
+        "Enviar tools/call com Mcp-Method tools/list.",
+        "Exigir HTTP 400 e JSON-RPC -32020."
+      ],
+      "steps": [
+        {
+          "harness": "header_mismatch",
+          "expect": {
+            "status_code": 400,
+            "error_code": -32020
+          }
+        }
+      ],
+      "origin": "g0-header-mismatch"
+    },
+    {
+      "id": "g1-oauth-jwt",
+      "intent": "Placeholder de testador JWT em loopback. A geração 1 registra que a auth de produção ainda precisa de fixture de IdP.",
+      "plan": [
+        "Manter a cobertura demo da geração 0.",
+        "Não tratar tokens de demonstração como autenticação de produção."
+      ],
+      "improve_hints": [
+        "A geração 0 não exercitou JWT/JWKS porque o runtime de testadores sobe com GOV_DEMO=1."
+      ],
+      "steps": [
+        {
+          "as": "analyst_A",
+          "tool": "list_deals",
+          "expect_contains": [
+            "deal_atlas"
+          ]
+        }
+      ]
+    }
+  ],
+  "next_tests": []
+}

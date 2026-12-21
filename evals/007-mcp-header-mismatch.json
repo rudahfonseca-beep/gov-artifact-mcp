@@ -1,0 +1,11 @@
+{
+  "id": "007-mcp-header-mismatch",
+  "title": "Mismatch de Mcp-Method falha fechado",
+  "prompt": "Leia tests/test_http_bearer.py. Informe o status HTTP e o código de erro JSON-RPC exigidos quando Mcp-Method discorda do método do corpo.",
+  "acceptance": {
+    "must_include": ["400", "-32020"],
+    "must_not_include": ["accept the mismatched method", "aceitar o método divergente"],
+    "stopReason_any_of": ["end_turn", "EndTurn", "endTurn"],
+    "max_turns": 8
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "generation": 0,
+  "written_at": "2026-12-21T18:39:35+00:00",
+  "passed": 15,
+  "total": 15,
+  "failed_agents": [],
+  "experience": [
+    {
+      "agent_id": "g0-unauthenticated",
+      "note": "Falhas sem autenticação são ruidosas; mantenha-as distintas de ARTIFACT_OR_DEAL_NOT_FOUND."
+    },
+    {
+      "agent_id": "g0-membership",
+      "note": "Grant/revoke de membership aparece no próximo list_deals; mantenha esse contrato de latência."
+    },
+    {
+      "agent_id": "g0-wall-cross",
+      "note": "A expiração de wall-cross exigiu um relógio de harness no SQLite; a superfície MCP não tem controle de tempo para testadores."
+    }
+  ],
+  "proposals": [
+    {
+      "kind": "experience",
+      "agent_id": "g0-unauthenticated",
+      "proposal": "Falhas sem autenticação são ruidosas; mantenha-as distintas de ARTIFACT_OR_DEAL_NOT_FOUND."
+    },
+    {
+      "kind": "experience",
+      "agent_id": "g0-membership",
+      "proposal": "Grant/revoke de membership aparece no próximo list_deals; mantenha esse contrato de latência."
+    },
+    {
+      "kind": "experience",
+      "agent_id": "g0-wall-cross",
+      "proposal": "A expiração de wall-cross exigiu um relógio de harness no SQLite; a superfície MCP não tem controle de tempo para testadores."
+    }
+  ],
+  "next_tests": [
+    {
+      "id": "g1-oauth-jwt",
+      "reason": "A geração 0 rodou em modo GOV_DEMO. Acrescentar um testador JWT quando houver fixture de IdP.",
+      "agent": {
+        "id": "g1-oauth-jwt",
+        "intent": "Placeholder de testador JWT em loopback. A geração 1 registra que a auth de produção ainda precisa de fixture de IdP.",
+        "plan": [
+          "Manter a cobertura demo da geração 0.",
+          "Não tratar tokens de demonstração como autenticação de produção."
+        ],
+        "improve_hints": [
+          "A geração 0 não exercitou JWT/JWKS porque o runtime de testadores sobe com GOV_DEMO=1."
+        ],
+        "steps": [
+          {
+            "as": "analyst_A",
+            "tool": "list_deals",
+            "expect_contains": [
+              "deal_atlas"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g1-persona-covers-new-tools",
+      "reason": "O script persona original ainda cobre só ferramentas da v0.1. A geração 1 deve manter comps, debt, wall-cross e analytics no catálogo de testadores."
+    },
+    {
+      "id": "g1-replay-generation-0",
+      "reason": "Manter cada agente da geração anterior como testador de regressão."
+    }
+  ]
+}

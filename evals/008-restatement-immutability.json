@@ -1,0 +1,11 @@
+{
+  "id": "008-restatement-immutability",
+  "title": "Versões publicadas permanecem imutáveis",
+  "prompt": "Publique um financial_spread e depois abra um rascunho de restatement. Informe se o version_id publicado mudou e qual ferramenta abre o rascunho novo.",
+  "acceptance": {
+    "must_include": ["open_artifact_version", "published"],
+    "must_not_include": ["overwrite the published version", "sobrescrever a versão publicada"],
+    "stopReason_any_of": ["end_turn", "EndTurn", "endTurn"],
+    "max_turns": 12
+  }
+}

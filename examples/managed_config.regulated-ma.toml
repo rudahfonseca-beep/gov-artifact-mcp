@@ -1,0 +1,29 @@
+# Padrões de frota de referência para /etc/grok/managed_config.toml.
+# NÃO está ativo neste repositório. Desenvolvedores podem sobrescrever valores gerenciados
+# salvo se a mesma chave estiver pinada em requirements.toml.
+
+plugin_auto_update = false
+
+[compat.claude]
+skills = false
+rules = false
+agents = false
+mcps = false
+hooks = false
+
+[compat.cursor]
+# Mantém a ponte Agents Window legível; defina false para frotas só TUI.
+skills = true
+rules = true
+agents = true
+mcps = true
+hooks = true
+
+[sandbox]
+profile = "gov-ma"
+
+[marketplace]
+require_sha = true
+
+[skills]
+paths = [".agents/skills"]

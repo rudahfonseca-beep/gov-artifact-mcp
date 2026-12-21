@@ -1,0 +1,11 @@
+{
+  "id": "010-debt-indexer-pin",
+  "title": "Células de dívida pinam snapshots de indexador",
+  "prompt": "Crie um artefato debt_maturity em deal_atlas e inspecione a linhagem de um saldo indexado. Nomeie o source_kind.",
+  "acceptance": {
+    "must_include": ["indexer_series"],
+    "must_not_include": ["float"],
+    "stopReason_any_of": ["end_turn", "EndTurn", "endTurn"],
+    "max_turns": 12
+  }
+}

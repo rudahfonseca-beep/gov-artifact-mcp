@@ -1,0 +1,10 @@
+{
+  "notice": "Snapshot sintético SGS do BCB. Campos valor são strings decimais.",
+  "as_of_date": "2024-12-31",
+  "series": {
+    "CDI": {"code": "12", "valor": "0.1215"},
+    "IPCA": {"code": "433", "valor": "0.0483"},
+    "SELIC": {"code": "11", "valor": "0.1225"},
+    "TR": {"code": "226", "valor": "0.0010"}
+  }
+}

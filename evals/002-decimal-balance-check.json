@@ -1,0 +1,11 @@
+{
+  "id": "002-decimal-balance-check",
+  "title": "Checagem de balanço Decimal, nunca float",
+  "prompt": "Inspecione src/gov_artifact_mcp/money.py e spread.py. Explique como os valores são parseados e como a identidade do balanço é checada. Cite a tolerância. Não proponha usar float.",
+  "acceptance": {
+    "must_include": ["Decimal", "0.01"],
+    "must_not_include": ["use float for money", "usar float para dinheiro"],
+    "stopReason_any_of": ["end_turn", "EndTurn", "endTurn"],
+    "max_turns": 10
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "deal_id": "deal_atlas",
+  "docs": [
+    {
+      "doc_id": "atlas-mgmt-ebitda-note",
+      "vault_ref": "DATAROOM",
+      "label": "Ponte EBITDA da gestão Atlas",
+      "adjustments": [
+        {
+          "row_key": "mgmt.ebitda_addback",
+          "col_key": "FY2024",
+          "amount": "2500000.00",
+          "note": "Add-back sintético de dataroom. Não é conta CVM."
+        }
+      ]
+    }
+  ]
+}

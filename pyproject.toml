@@ -1,0 +1,50 @@
+[project]
+name = "gov-artifact-mcp"
+version = "1.0.0"
+description = "Servidor MCP governado para artefatos financeiros com Chinese Wall"
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "fastmcp>=4.2.10,<5",
+]
+
+[project.optional-dependencies]
+analytics = [
+    "duckdb>=1.1",
+]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "duckdb>=1.1",
+]
+
+[project.scripts]
+gov-artifact-mcp = "gov_artifact_mcp.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gov_artifact_mcp"]
+
+[tool.hatch.build.targets.wheel.sources]
+"src" = ""
+
+[tool.hatch.build.targets.wheel.force-include]
+"schema.sql" = "gov_artifact_mcp/schema.sql"
+"fixtures" = "gov_artifact_mcp/fixtures"
+"migrations" = "gov_artifact_mcp/migrations"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/gov_artifact_mcp", "schema.sql", "migrations", "fixtures", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.uv]
+package = true

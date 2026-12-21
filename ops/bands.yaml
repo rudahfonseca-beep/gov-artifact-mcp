@@ -1,0 +1,32 @@
+# Detecção determinística de anomalia. Sem LLM no caminho de detecção.
+baseline_days: 30
+method: western_electric
+
+metrics:
+  ci_test_failure_rate:
+    unit: ratio
+    description: Jobs de teste de CI falhos sobre a baseline móvel.
+  cross_deal_blocked_rate:
+    unit: ratio
+    description: Negações opacas entre deals sobre leituras por deal.
+  stale_cell_ratio:
+    unit: ratio
+    description: Células marcadas stale após mudança de fixture ou fórmula a montante.
+  accounting_recon_failures:
+    unit: count
+    description: Falhas de identidade do balanço ou de reconciliação.
+
+response:
+  1sigma:
+    action: log
+    tools: []
+  2sigma:
+    action: diagnose
+    mode: read-only
+    tools: [read_file, grep, list_dir]
+  3sigma:
+    action: propose
+    options:
+      - rascunhar um PR para revisão humana
+      - rodar o runbook rollback-demo pré-aprovado
+      - abrir um rascunho novo de intent.md para triagem humana

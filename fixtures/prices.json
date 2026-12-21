@@ -1,0 +1,27 @@
+{
+  "notice": "Snapshot sintético de preços para trading_comps offline. Valores são strings decimais.",
+  "as_of_date": "2024-12-31",
+  "tickers": {
+    "ATLS3": {
+      "price": "10.50",
+      "shares": "10000000",
+      "net_debt": "25000000.00",
+      "ebitda": "16000000.00",
+      "earnings": "9000000.00"
+    },
+    "BORL3": {
+      "price": "8.00",
+      "shares": "5000000",
+      "net_debt": "12000000.00",
+      "ebitda": "4000000.00",
+      "earnings": "1500000.00"
+    },
+    "PEER3": {
+      "price": "12.00",
+      "shares": "8000000",
+      "net_debt": "18000000.00",
+      "ebitda": "14000000.00",
+      "earnings": "7200000.00"
+    }
+  }
+}

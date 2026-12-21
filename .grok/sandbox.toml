@@ -1,0 +1,22 @@
+# Perfil de sandbox customizado deste repositório.
+# Ative com: grok --sandbox gov-ma
+# ou user/managed: [sandbox] profile = "gov-ma"
+# O .grok/config.toml do projeto não pode definir [sandbox] profile.
+#
+# Notas:
+# - restrict_network bloqueia rede de processos filhos só no Linux (no-op no macOS).
+# - Perfis nativos não protegem ~/.ssh por padrão; esta lista deny protege.
+# - Linux exige bubblewrap para lista deny não vazia. Sem bwrap, recusa iniciar.
+# - O backend de sandbox TUI no Windows não está documentado; use permissões e hooks.
+
+[profiles.gov-ma]
+extends = "workspace"
+restrict_network = true
+read_only = ["./data/cvm_snapshots"]
+deny = [
+  "**/.env*",
+  "**/*.pem",
+  "~/.ssh",
+  "~/.aws/credentials",
+  "~/.grok/mcp_credentials.json",
+]

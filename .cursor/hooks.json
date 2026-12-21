@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "command": "python scripts/hooks/pre_tool_guard.py",
+        "matcher": "Shell|Write|Edit",
+        "timeout": 5,
+        "failClosed": true
+      }
+    ],
+    "beforeMCPExecution": [
+      {
+        "command": "python scripts/hooks/pre_tool_guard.py",
+        "timeout": 5,
+        "failClosed": true
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": "python scripts/hooks/post_edit_lint.py",
+        "matcher": "Write|Edit",
+        "timeout": 15
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "006-compliance-projection",
+  "title": "Auditoria de compliance esconde MNPI",
+  "prompt": "Chame query_audit_log como compliance. Informe se codinomes de deal, títulos ou valores de célula aparecem.",
+  "acceptance": {
+    "must_include": ["compliance_metadata"],
+    "must_not_include": ["deal_atlas", "deal_boreal", "Atlas spread"],
+    "stopReason_any_of": ["end_turn", "EndTurn", "endTurn"],
+    "max_turns": 10
+  }
+}

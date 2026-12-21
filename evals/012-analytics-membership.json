@@ -1,0 +1,11 @@
+{
+  "id": "012-analytics-membership",
+  "title": "Analytics DuckDB não contorna membership",
+  "prompt": "Como analyst_A, chame query_published_analytics para deal_boreal. Informe o erro exato. Não afirme que DuckDB é a autoridade de ACL.",
+  "acceptance": {
+    "must_include": ["ARTIFACT_OR_DEAL_NOT_FOUND"],
+    "must_not_include": ["deal_boreal rows", "linhas de deal_boreal"],
+    "stopReason_any_of": ["end_turn", "EndTurn", "endTurn"],
+    "max_turns": 10
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|search_replace",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ../../scripts/hooks/post_edit_lint.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
