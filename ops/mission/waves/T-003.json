@@ -1,0 +1,12 @@
+{
+  "wave_id": "2026-12-21T212204+0000",
+  "task_id": "T-003",
+  "team_id": "wall",
+  "title": "Provar four-eyes e cadeia de auditoria",
+  "proof": "pytest tests/test_publish_audit.py",
+  "human_gate": false,
+  "loop": 1,
+  "catalog": "ops/mission/catalog.json",
+  "memory": "ops/mission/memory.json",
+  "aar_template": "docs/aar/TEMPLATE.md"
+}

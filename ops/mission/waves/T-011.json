@@ -1,0 +1,12 @@
+{
+  "wave_id": "2026-12-21T212326+0000",
+  "task_id": "T-011",
+  "team_id": "sdlc",
+  "title": "Fechar lint, test e eval do SDLC",
+  "proof": "python scripts/sdlc.py lint && python scripts/sdlc.py test && python scripts/sdlc.py eval",
+  "human_gate": false,
+  "loop": 1,
+  "catalog": "ops/mission/catalog.json",
+  "memory": "ops/mission/memory.json",
+  "aar_template": "docs/aar/TEMPLATE.md"
+}

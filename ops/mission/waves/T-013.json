@@ -1,0 +1,12 @@
+{
+  "wave_id": "2026-12-21T212356+0000",
+  "task_id": "T-013",
+  "team_id": "identity",
+  "title": "Escolher e configurar o IdP da boutique",
+  "proof": "operador define GOV_OIDC_* e sobe serve sem GOV_DEMO=1",
+  "human_gate": true,
+  "loop": 3,
+  "catalog": "ops/mission/catalog.json",
+  "memory": "ops/mission/memory.json",
+  "aar_template": "docs/aar/TEMPLATE.md"
+}

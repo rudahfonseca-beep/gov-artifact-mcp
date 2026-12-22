@@ -1,0 +1,109 @@
+{
+  "goal_id": "UG-001",
+  "updated_at": "2026-12-22T00:46:43+00:00",
+  "facts": {
+    "catalog": "ops/mission/catalog.json",
+    "goal": "ops/mission/goal.json"
+  },
+  "tasks": {
+    "T-001": {
+      "loops": 1,
+      "result": "PASS",
+      "aar": "docs/aar/T-001/wall-proof-loop1.md",
+      "summary": "prova verde",
+      "updated_at": "2026-12-21T21:21:16+00:00"
+    },
+    "T-002": {
+      "loops": 1,
+      "result": "PASS",
+      "aar": "docs/aar/T-002/wall-proof-loop1.md",
+      "summary": "prova verde",
+      "updated_at": "2026-12-21T21:21:20+00:00"
+    },
+    "T-004": {
+      "loops": 1,
+      "result": "PASS",
+      "aar": "docs/aar/T-004/protocol-proof-loop1.md",
+      "summary": "prova verde",
+      "updated_at": "2026-12-21T21:21:36+00:00"
+    },
+    "T-005": {
+      "loops": 1,
+      "result": "PASS",
+      "aar": "docs/aar/T-005/identity-proof-loop1.md",
+      "summary": "prova verde",
+      "updated_at": "2026-12-21T21:21:57+00:00"
+    },
+    "T-006": {
+      "loops": 1,
+      "result": "PASS",
+      "aar": "docs/aar/T-006/ingest-proof-loop1.md",
+      "summary": "prova verde",
+      "updated_at": "2026-12-21T21:22:04+00:00"
+    },
+    "T-014": {
+      "loops": 3,
+      "result": "PASS",
+      "aar": "docs/aar/T-014/ops-proof-loop3.md",
+      "summary": "artefato pstack encontrado",
+      "updated_at": "2026-12-22T00:46:43+00:00"
+    },
+    "T-003": {
+      "loops": 1,
+      "result": "PASS",
+      "aar": "docs/aar/T-003/wall-proof-loop1.md",
+      "summary": "prova verde",
+      "updated_at": "2026-12-21T21:22:19+00:00"
+    },
+    "T-007": {
+      "loops": 1,
+      "result": "PASS",
+      "aar": "docs/aar/T-007/comps-proof-loop1.md",
+      "summary": "prova verde",
+      "updated_at": "2026-12-21T21:22:28+00:00"
+    },
+    "T-008": {
+      "loops": 1,
+      "result": "PASS",
+      "aar": "docs/aar/T-008/debt-proof-loop1.md",
+      "summary": "prova verde",
+      "updated_at": "2026-12-21T21:22:39+00:00"
+    },
+    "T-009": {
+      "loops": 1,
+      "result": "PASS",
+      "aar": "docs/aar/T-009/wallcross-proof-loop1.md",
+      "summary": "prova verde",
+      "updated_at": "2026-12-21T21:22:46+00:00"
+    },
+    "T-013": {
+      "loops": 2,
+      "result": "BLOCKED",
+      "aar": "docs/aar/T-013/identity-proof-loop2.md",
+      "summary": "operador precisa escolher o IdP e as vars GOV_OIDC_*",
+      "updated_at": "2026-12-21T21:23:26+00:00"
+    },
+    "T-010": {
+      "loops": 1,
+      "result": "PASS",
+      "aar": "docs/aar/T-010/analytics-proof-loop1.md",
+      "summary": "prova verde",
+      "updated_at": "2026-12-21T21:23:26+00:00"
+    },
+    "T-011": {
+      "loops": 1,
+      "result": "PASS",
+      "aar": "docs/aar/T-011/sdlc-proof-loop1.md",
+      "summary": "lint, test e eval verdes",
+      "updated_at": "2026-12-21T21:23:56+00:00"
+    },
+    "T-012": {
+      "loops": 2,
+      "result": "BLOCKED",
+      "aar": "docs/aar/T-012/signoff-proof-loop2.md",
+      "summary": "assinatura humana pendente",
+      "updated_at": "2026-12-21T21:23:56+00:00"
+    }
+  },
+  "blockers": []
+}

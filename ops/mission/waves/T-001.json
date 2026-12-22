@@ -1,0 +1,12 @@
+{
+  "wave_id": "2026-12-21T212037+0000",
+  "task_id": "T-001",
+  "team_id": "wall",
+  "title": "Provar ACL Chinese Wall e erros opacos",
+  "proof": "pytest tests/test_acl.py tests/test_http_bearer.py",
+  "human_gate": false,
+  "loop": 1,
+  "catalog": "ops/mission/catalog.json",
+  "memory": "ops/mission/memory.json",
+  "aar_template": "docs/aar/TEMPLATE.md"
+}

@@ -1,0 +1,12 @@
+{
+  "wave_id": "2026-12-21T212356+0000",
+  "task_id": "T-014",
+  "team_id": "ops",
+  "title": "Habilitar pstack no harness do agente",
+  "proof": "plugin pstack instalado e enabled; skills pstack visiveis na sessao",
+  "human_gate": true,
+  "loop": 3,
+  "catalog": "ops/mission/catalog.json",
+  "memory": "ops/mission/memory.json",
+  "aar_template": "docs/aar/TEMPLATE.md"
+}

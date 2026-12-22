@@ -1,0 +1,12 @@
+{
+  "wave_id": "2026-12-21T212037+0000",
+  "task_id": "T-006",
+  "team_id": "ingest",
+  "title": "Provar ingestao CVM hasheada CON/IND",
+  "proof": "pytest tests/test_cvm_ingest.py tests/test_spread.py",
+  "human_gate": false,
+  "loop": 1,
+  "catalog": "ops/mission/catalog.json",
+  "memory": "ops/mission/memory.json",
+  "aar_template": "docs/aar/TEMPLATE.md"
+}

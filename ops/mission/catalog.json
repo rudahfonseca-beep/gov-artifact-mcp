@@ -1,0 +1,70 @@
+{
+  "mcp_tools": [
+    "list_deals",
+    "create_artifact",
+    "open_artifact_version",
+    "upsert_artifact_cells",
+    "compute_derived_cells",
+    "get_artifact",
+    "get_cell_lineage",
+    "publish_artifact_version",
+    "query_audit_log",
+    "grant_deal_membership",
+    "revoke_deal_membership",
+    "request_wall_cross",
+    "approve_wall_cross",
+    "query_published_analytics"
+  ],
+  "personas": ["analyst_A", "analyst_B", "md", "compliance"],
+  "sdlc": ["make lint", "make test", "make eval", "make inspect", "make rollback-demo"],
+  "local_sources": [
+    "PLAN.md",
+    "AGENTS.md",
+    "schema.sql",
+    "intent/",
+    "evals/",
+    "fixtures/",
+    "docs/threat-model.md",
+    "docs/adr/0001-v01-scope.md",
+    "docs/adr/0002-oauth-loopback.md"
+  ],
+  "external_sources": [
+    {
+      "id": "cvm-dfp",
+      "use": "Filings publicos CVM. Runtime pode buscar com allowlist; testes usam fixtures/snapshots hasheados.",
+      "offline_standin": "fixtures/cvm_industrial_dfp.json"
+    },
+    {
+      "id": "bcb-sgs",
+      "use": "Indexadores CDI/IPCA para debt_maturity. Testes usam fixtures/sgs_indexers.json.",
+      "offline_standin": "fixtures/sgs_indexers.json"
+    },
+    {
+      "id": "price-snapshot",
+      "use": "Precos para trading_comps. Sem fonte de preco o blueprint falha fechado.",
+      "offline_standin": "fixtures/prices.json"
+    },
+    {
+      "id": "oidc-idp",
+      "use": "JWKS ou chave publica do IdP da boutique. Ainda nao escolhido.",
+      "offline_standin": "tests/test_oauth.py"
+    },
+    {
+      "id": "fastmcp",
+      "use": "FastMCP >=4.2.10,<5, Streamable HTTP, host_origin_protection.",
+      "offline_standin": "pyproject.toml"
+    },
+    {
+      "id": "mcp-2026-07-28",
+      "use": "Headers Mcp-Method/Mcp-Name, cacheScope privado, server/discover.",
+      "offline_standin": "tests/test_hardening.py"
+    }
+  ],
+  "constraints": [
+    "Dinheiro e Decimal ou string decimal. Nunca float.",
+    "Chinese Wall default-deny pelo deal_id armazenado.",
+    "Sem segredos em prompts, logs, AARs ou commits.",
+    "O harness nao chama modelo. Times executam provas e gravam AAR.",
+    "Intent permanece draft ate assinatura humana."
+  ]
+}

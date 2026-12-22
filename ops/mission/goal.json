@@ -1,0 +1,25 @@
+{
+  "goal_id": "UG-001",
+  "title": "Servidor MCP governado da boutique",
+  "user_goal": "Operar um servidor MCP em loopback que persiste financial_spread, trading_comps e debt_maturity sob Chinese Wall, vault, linhagem Decimal, publicacao four-eyes e auditoria em cadeia de hashes. Producao usa OAuth/IdP; tokens demo so com GOV_DEMO=1. Sem cockpit e sem MCP Apps.",
+  "source": "PLAN.md",
+  "acceptance": [
+    "Token invalido falha. analyst_A lista somente Atlas. Leituras de Boreal permanecem ARTIFACT_OR_DEAL_NOT_FOUND.",
+    "Spread CVM de fixture ou snapshot fecha o balanco e pina VERSAO / CON / IND / escala.",
+    "trading_comps e debt_maturity publicam por four-eyes, so Decimal, com linhagem de celula.",
+    "Wall-cross expira. A auditoria de compliance permanece so metadados.",
+    "DuckDB nao contorna membership.",
+    "Os testes rodam sem rede."
+  ],
+  "out_of_scope": [
+    "UI de cockpit",
+    "MCP Apps",
+    "CIMD/SEP-990 salvo se um IdP exigir",
+    "bind em rede compartilhada",
+    "Docker como requisito",
+    "Cedar/OpenFGA/OpenBao",
+    "runtime OpenLineage",
+    "Inspect AI",
+    "video"
+  ]
+}
