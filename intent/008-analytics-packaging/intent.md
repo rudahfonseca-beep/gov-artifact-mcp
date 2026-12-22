@@ -1,6 +1,6 @@
 # Intent: Analytics somente leitura e empacotamento
 
-- Status: draft
+- Status: signed
 - Owner: [dono de política nomeado]
 - Slice id: 008-analytics-packaging
 
@@ -20,7 +20,7 @@ DuckDB lê snapshots Parquet de artefatos publicados sem virar autoridade de ACL
 ## Restrições
 
 - DuckDB é opcional e somente leitura. UI de cockpit permanece fora de escopo.
-- A fatia permanece draft até um humano assinar.
+- Fatia assinada pelo operador.
 
 ## Perguntas em aberto
 

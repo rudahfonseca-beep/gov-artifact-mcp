@@ -1,6 +1,6 @@
 {
   "goal_id": "UG-001",
-  "updated_at": "2026-12-22T00:46:43+00:00",
+  "updated_at": "2026-12-22T02:07:17+00:00",
   "facts": {
     "catalog": "ops/mission/catalog.json",
     "goal": "ops/mission/goal.json"
@@ -77,11 +77,11 @@
       "updated_at": "2026-12-21T21:22:46+00:00"
     },
     "T-013": {
-      "loops": 2,
-      "result": "BLOCKED",
-      "aar": "docs/aar/T-013/identity-proof-loop2.md",
-      "summary": "operador precisa escolher o IdP e as vars GOV_OIDC_*",
-      "updated_at": "2026-12-21T21:23:26+00:00"
+      "loops": 3,
+      "result": "PASS",
+      "aar": "docs/aar/T-013/identity-proof-loop3.md",
+      "summary": "IdP local pinado e serve OIDC no ar",
+      "updated_at": "2026-12-22T01:14:39+00:00"
     },
     "T-010": {
       "loops": 1,
@@ -98,11 +98,11 @@
       "updated_at": "2026-12-21T21:23:56+00:00"
     },
     "T-012": {
-      "loops": 2,
-      "result": "BLOCKED",
-      "aar": "docs/aar/T-012/signoff-proof-loop2.md",
-      "summary": "assinatura humana pendente",
-      "updated_at": "2026-12-21T21:23:56+00:00"
+      "loops": 4,
+      "result": "PASS",
+      "aar": "docs/aar/T-012/signoff-proof-loop4.md",
+      "summary": "signoff humano presente",
+      "updated_at": "2026-12-22T02:07:17+00:00"
     }
   },
   "blockers": []

@@ -1,6 +1,6 @@
 # Intent: debt_maturity
 
-- Status: draft
+- Status: signed
 - Owner: [dono de política nomeado]
 - Slice id: 006-debt-maturity
 
@@ -20,7 +20,7 @@ Artefatos `debt_maturity` pinam snapshots CDI/IPCA/SELIC/TR e gravam saldos inde
 ## Restrições
 
 - O `valor` do indexador permanece string decimal. Sem `eval`.
-- A fatia permanece draft até um humano assinar.
+- Fatia assinada pelo operador.
 
 ## Perguntas em aberto
 

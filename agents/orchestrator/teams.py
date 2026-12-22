@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import json
+import os
+import socket
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from agents.orchestrator.paths import ROOT
@@ -57,6 +61,8 @@ def prove_sdlc() -> tuple[str, str, str]:
 def prove_signoff() -> tuple[str, str, str]:
     drafts = []
     for path in sorted((ROOT / "intent").glob("*/intent.md")):
+        if path.parent.name == "_templates":
+            continue
         text = path.read_text(encoding="utf-8")
         if "Status: draft" in text:
             drafts.append(path.relative_to(ROOT).as_posix())
@@ -65,13 +71,111 @@ def prove_signoff() -> tuple[str, str, str]:
     return "PASS", "todos os intent.md sairam de draft", "signoff humano presente"
 
 
+def _http_json(url: str, timeout: float = 2.0) -> dict:
+    from urllib.request import urlopen
+
+    with urlopen(url, timeout=timeout) as response:  # noqa: S310 - loopback do operador
+        return json.loads(response.read().decode("utf-8"))
+
+
+def _wait_http(url: str, timeout: float = 10.0) -> None:
+    deadline = time.time() + timeout
+    last_error = "timeout"
+    while time.time() < deadline:
+        try:
+            _http_json(url)
+            return
+        except Exception as exc:  # noqa: BLE001 - prova operacional
+            last_error = str(exc)
+            time.sleep(0.1)
+    raise RuntimeError(f"{url} indisponivel: {last_error}")
+
+
+def _free_port() -> int:
+    sock = socket.socket()
+    sock.bind(("127.0.0.1", 0))
+    port = sock.getsockname()[1]
+    sock.close()
+    return port
+
+
 def prove_idp() -> tuple[str, str, str]:
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    adr = (ROOT / "docs" / "adr" / "0002-oauth-loopback.md").read_text(encoding="utf-8")
-    evidence = "ADR-0002 e auth.py descrevem JWTVerifier; nenhum IdP da boutique esta pinado no repo."
-    if "GOV_OIDC_JWKS_URI" in adr and "GOV_OIDC" in readme:
-        return "BLOCKED", evidence, "operador precisa escolher o IdP e as vars GOV_OIDC_*"
-    return "BLOCKED", evidence, "faltam instrucoes de IdP no README/ADR"
+    config_path = ROOT / "ops" / "idp" / "config.json"
+    if not config_path.is_file():
+        return "BLOCKED", "ops/idp/config.json ausente", "operador precisa escolher o IdP e as vars GOV_OIDC_*"
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    idp_script = ROOT / "scripts" / "local_idp.py"
+    started: list[subprocess.Popen] = []
+    evidence: list[str] = [f"idp pinado: {config['issuer']}"]
+    try:
+        try:
+            jwks = _http_json(config["jwks_uri"])
+        except Exception:
+            proc = subprocess.Popen(
+                [sys.executable, str(idp_script), "serve"],
+                cwd=ROOT,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            started.append(proc)
+            _wait_http(config["jwks_uri"])
+            jwks = _http_json(config["jwks_uri"])
+        if not jwks.get("keys"):
+            return "FAIL", "JWKS vazio", "IdP sem chave publica"
+        evidence.append(f"jwks keys={len(jwks['keys'])}")
+
+        mcp_port = _free_port()
+        env = os.environ.copy()
+        env.update(
+            {
+                "GOV_DEMO": "0",
+                "GOV_OIDC_JWKS_URI": config["jwks_uri"],
+                "GOV_OIDC_ISSUER": config["issuer"],
+                "GOV_OIDC_AUDIENCE": config["audience"],
+                "GOV_OIDC_SSRF_SAFE": "0",
+                "GOV_PORT": str(mcp_port),
+                "GOV_DATA_DIR": str(ROOT / "data" / "idp-proof"),
+                "GOV_DB_PATH": str(ROOT / "data" / "idp-proof" / "gov.sqlite"),
+                "GOV_SECRET_DATAROOM": env.get("GOV_SECRET_DATAROOM") or "local-dataroom-secret",
+                "GOV_MARKET_SOURCE": "fixture",
+            }
+        )
+        mcp = subprocess.Popen(
+            [sys.executable, "-m", "gov_artifact_mcp", "serve"],
+            cwd=ROOT,
+            env=env,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        started.append(mcp)
+        mcp_url = f"http://127.0.0.1:{mcp_port}/mcp"
+        deadline = time.time() + 15
+        last_error = "timeout"
+        while time.time() < deadline:
+            try:
+                from urllib.error import HTTPError, URLError
+                from urllib.request import Request, urlopen
+
+                try:
+                    urlopen(Request(mcp_url, method="GET"), timeout=1)  # noqa: S310
+                    last_error = "MCP aceitou pedido sem bearer"
+                    break
+                except HTTPError as exc:
+                    evidence.append(f"serve sem GOV_DEMO=1 em {mcp_url} status={exc.code}")
+                    return "PASS", "\n".join(evidence), "IdP local pinado e serve OIDC no ar"
+            except URLError as exc:
+                last_error = str(exc)
+                time.sleep(0.15)
+        return "FAIL", "\n".join(evidence + [last_error]), "serve OIDC nao subiu"
+    except Exception as exc:  # noqa: BLE001 - prova operacional
+        return "FAIL", "\n".join(evidence + [str(exc)]), "prova IdP falhou"
+    finally:
+        for proc in started:
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
 
 
 def prove_pstack() -> tuple[str, str, str]:

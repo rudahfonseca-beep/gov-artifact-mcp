@@ -18,3 +18,6 @@
 - 2026-12-21T21:23:56+00:00 `AAR-T-012-L1` T-012 signoff-proof BLOCKED -> `docs/aar/T-012/signoff-proof-loop1.md`
 - 2026-12-21T21:23:56+00:00 `AAR-T-012-L2` T-012 signoff-proof BLOCKED -> `docs/aar/T-012/signoff-proof-loop2.md`
 - 2026-12-22T00:46:43+00:00 `AAR-T-014-L3` T-014 ops-proof PASS -> `docs/aar/T-014/ops-proof-loop3.md`
+- 2026-12-22T01:14:32+00:00 `AAR-T-012-L3` T-012 signoff-proof BLOCKED -> `docs/aar/T-012/signoff-proof-loop3.md`
+- 2026-12-22T01:14:39+00:00 `AAR-T-013-L3` T-013 identity-proof PASS -> `docs/aar/T-013/identity-proof-loop3.md`
+- 2026-12-22T02:07:17+00:00 `AAR-T-012-L4` T-012 signoff-proof PASS -> `docs/aar/T-012/signoff-proof-loop4.md`

@@ -14,6 +14,7 @@ A v0.1 usava tokens bearer estáticos de demonstração. O produto completo mant
 - O `sub` do JWT (ou `GOV_OIDC_PRINCIPAL_CLAIM`) mapeia para `principals.principal_id`. Principais desconhecidos ou desabilitados falham fechado.
 - `GOV_DEMO=1` mantém `StaticTokenVerifier` para testes offline e agentes persona.
 - CIMD / SEP-990 permanecem adiados salvo se o IdP escolhido exigir.
+- Nesta estação o IdP pinado é o emissor local `http://127.0.0.1:8788` (`ops/idp/config.json`). A chave privada fica em `data/idp/` e não entra no Git. JWKS em loopback desliga SSRF HTTPS-only, salvo `GOV_OIDC_SSRF_SAFE=1`.
 
 ## Consequências
 

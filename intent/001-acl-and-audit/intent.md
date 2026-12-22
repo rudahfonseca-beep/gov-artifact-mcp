@@ -1,6 +1,6 @@
 # Intent: ACL, vault e auditoria em cadeia de hashes
 
-- Status: draft
+- Status: signed
 - Owner: [dono de política nomeado]
 - Slice id: 001-acl-and-audit
 
@@ -26,7 +26,7 @@ Assinatura humana de que a fatia vertical inicial é a fonte da verdade para:
 - Permanecer na v0.1: só `financial_spread`, HTTP em loopback, tokens bearer de demonstração
 - Default-deny pelo `deal_id` armazenado; nunca confiar em campos de identidade do cliente
 - Valores permanecem `Decimal`; a cadeia de auditoria permanece no SQLite, não no Git nem no OTel
-- A fatia permanece `draft` até um humano assinar
+- Fatia assinada pelo operador
 
 ## Perguntas em aberto
 

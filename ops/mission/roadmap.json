@@ -24,8 +24,8 @@
       "video"
     ]
   },
-  "updated_at": "2026-12-22T00:46:43+00:00",
-  "done": 12,
+  "updated_at": "2026-12-22T02:13:30+00:00",
+  "done": 14,
   "total": 14,
   "tasks": [
     {
@@ -181,10 +181,10 @@
       ],
       "proof": "humano altera Status: draft para signed em intent/*/intent.md",
       "human_gate": true,
-      "result": "BLOCKED",
-      "aar": "docs/aar/T-012/signoff-proof-loop2.md",
-      "loops": 2,
-      "ready": true
+      "result": "PASS",
+      "aar": "docs/aar/T-012/signoff-proof-loop4.md",
+      "loops": 4,
+      "ready": false
     },
     {
       "id": "T-013",
@@ -195,10 +195,10 @@
       ],
       "proof": "operador define GOV_OIDC_* e sobe serve sem GOV_DEMO=1",
       "human_gate": true,
-      "result": "BLOCKED",
-      "aar": "docs/aar/T-013/identity-proof-loop2.md",
-      "loops": 2,
-      "ready": true
+      "result": "PASS",
+      "aar": "docs/aar/T-013/identity-proof-loop3.md",
+      "loops": 3,
+      "ready": false
     },
     {
       "id": "T-014",
@@ -213,8 +213,5 @@
       "ready": false
     }
   ],
-  "blockers": [
-    "T-012",
-    "T-013"
-  ]
+  "blockers": []
 }

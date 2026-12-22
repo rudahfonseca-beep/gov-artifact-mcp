@@ -21,18 +21,26 @@ $env:GOV_SECRET_DATAROOM = "local-dataroom-secret"
 
 ### OAuth de produção em loopback
 
-Não commite segredos do IdP nem tokens.
+Não commite segredos do IdP nem tokens. Nesta estação o IdP é o emissor local em `127.0.0.1:8788`, pinado em `ops/idp/config.json`.
 
 ```powershell
+.\scripts\serve_oidc.ps1
+```
+
+Equivalente manual:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\local_idp.py serve
 $env:GOV_DEMO = "0"
-$env:GOV_OIDC_JWKS_URI = "https://idp.example/realms/gov/protocol/openid-connect/certs"
-$env:GOV_OIDC_ISSUER = "https://idp.example/realms/gov"
+$env:GOV_OIDC_JWKS_URI = "http://127.0.0.1:8788/jwks"
+$env:GOV_OIDC_ISSUER = "http://127.0.0.1:8788"
 $env:GOV_OIDC_AUDIENCE = "gov-artifact-mcp"
+$env:GOV_OIDC_SSRF_SAFE = "0"
 uv run gov-artifact-mcp seed
 uv run gov-artifact-mcp serve
 ```
 
-O `sub` do JWT (ou `GOV_OIDC_PRINCIPAL_CLAIM`) mapeia para `principals.principal_id`. Principais desconhecidos ou desabilitados falham fechado. O bind permanece em `127.0.0.1` com proteção de host/origem.
+Os JWTs das personas ficam em `data/idp/tokens.json`. Copie o da persona ativa para `GOV_MCP_DEV_TOKEN`. O `sub` do JWT (ou `GOV_OIDC_PRINCIPAL_CLAIM`) mapeia para `principals.principal_id`. Principais desconhecidos ou desabilitados falham fechado. O bind permanece em `127.0.0.1` com proteção de host/origem.
 
 Callbacks de Desktop: `http://localhost:8787/callback` e `https://www.cursor.com/agents/mcp/oauth/callback`.
 
@@ -60,7 +68,7 @@ A fonte padrão de mercado é o fixture sintético no formato CVM.
 | Variável | Função |
 | --- | --- |
 | `GOV_MARKET_SOURCE=fixture` | Fixture offline padrão do spread |
-| `GOV_MARKET_SOURCE=snapshot` | Interpreta um ZIP DFP da CVM local (`GOV_CVM_SNAPSHOT` ou o mini ZIP empacotado) |
+| `GOV_MARKET_SOURCE=snapshot` | Interpreta um ZIP DFP da CVM local (`GOV_CVM_SNAPSHOT`; nesta estação o dump 2024 já está em `F:\Archive\Dev\python\DecifraCR\data\raw\dfp\dfp_cia_aberta_2024.zip`) |
 | `GOV_MARKET_SOURCE=live` | Busca somente `dados.cvm.gov.br`; grava o ZIP SHA-256 em `data/cvm_snapshots/` |
 | `GOV_PRICE_SNAPSHOT` | JSON de preços depositado pelo operador para `trading_comps` |
 | `GOV_SGS_SNAPSHOT` | JSON SGS do BCB depositado pelo operador para `debt_maturity` |
