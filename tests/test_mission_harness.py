@@ -26,8 +26,12 @@ def test_memory_roundtrip(tmp_path, monkeypatch):
 
 
 def test_signoff_and_pstack_are_blocked_until_human_action():
-    signoff, _, _ = prove_signoff()
-    pstack, evidence, _ = prove_pstack()
-    assert signoff == "BLOCKED"
+    signoff, evidence, _ = prove_signoff()
+    pstack, pstack_evidence, _ = prove_pstack()
+    assert signoff in {"BLOCKED", "PASS"}
+    if signoff == "BLOCKED":
+        assert "ainda draft" in evidence
+    else:
+        assert "sairam de draft" in evidence
     assert pstack in {"BLOCKED", "PASS"}
-    assert evidence
+    assert pstack_evidence

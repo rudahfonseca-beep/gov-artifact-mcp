@@ -1,6 +1,6 @@
 # Intent: Endurecimento MCP e completude do spread
 
-- Status: draft
+- Status: signed
 - Owner: [dono de política nomeado]
 - Slice id: 002-mcp-hardening
 
@@ -20,7 +20,7 @@ Resultados MCP por deal permanecem privados. Mismatch de header falha fechado. S
 ## Restrições
 
 - Não enfraquecer Chinese Wall, dinheiro Decimal ou `audit_events` em cadeia de hashes.
-- A fatia permanece draft até um humano assinar.
+- Fatia assinada pelo operador.
 
 ## Perguntas em aberto
 

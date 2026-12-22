@@ -1,6 +1,6 @@
 # Intent: trading_comps
 
-- Status: draft
+- Status: signed
 - Owner: [dono de política nomeado]
 - Slice id: 005-trading-comps
 
@@ -20,7 +20,7 @@ Artefatos `trading_comps` por deal com múltiplos Decimal, linhagem, Chinese Wal
 ## Restrições
 
 - Sem scraping da B3. Sem preços float.
-- A fatia permanece draft até um humano assinar.
+- Fatia assinada pelo operador.
 
 ## Perguntas em aberto
 

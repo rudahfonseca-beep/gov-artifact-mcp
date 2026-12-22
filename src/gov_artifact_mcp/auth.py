@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+from urllib.parse import urlparse
 
 from fastmcp.server.auth.providers.jwt import JWTVerifier, StaticTokenVerifier
 
@@ -57,8 +58,16 @@ def build_verifier() -> StaticTokenVerifier | JWTVerifier:
         kwargs["public_key"] = public_key
     else:
         kwargs["jwks_uri"] = jwks_uri
-        kwargs["ssrf_safe"] = os.environ.get("GOV_OIDC_SSRF_SAFE", "1") == "1"
+        kwargs["ssrf_safe"] = _jwks_ssrf_safe(jwks_uri)
     return JWTVerifier(**kwargs)
+
+
+def _jwks_ssrf_safe(jwks_uri: str) -> bool:
+    override = os.environ.get("GOV_OIDC_SSRF_SAFE")
+    if override is not None:
+        return override == "1"
+    host = (urlparse(jwks_uri).hostname or "").lower()
+    return host not in {"127.0.0.1", "localhost", "::1"}
 
 
 def principal_from_access_token(access_token: object) -> str:

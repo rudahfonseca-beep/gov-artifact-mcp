@@ -1,0 +1,12 @@
+{
+  "idp": "local-loopback",
+  "issuer": "http://127.0.0.1:8788",
+  "jwks_uri": "http://127.0.0.1:8788/jwks",
+  "audience": "gov-artifact-mcp",
+  "bind": "127.0.0.1",
+  "port": 8788,
+  "algorithm": "RS256",
+  "scope": "gov:use",
+  "ssrf_safe": false,
+  "principals": ["analyst_A", "analyst_B", "md", "compliance"]
+}

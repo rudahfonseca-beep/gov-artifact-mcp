@@ -49,3 +49,6 @@
 {"ts": "2026-12-21T21:23:56+00:00", "event": "dispatch", "task_id": "T-013", "team": "identity", "packet": "F:\\Archive\\Dev\\gov-artifact-mcp\\ops\\mission\\waves\\T-013.json"}
 {"ts": "2026-12-21T21:23:56+00:00", "event": "dispatch", "task_id": "T-014", "team": "ops", "packet": "F:\\Archive\\Dev\\gov-artifact-mcp\\ops\\mission\\waves\\T-014.json"}
 {"ts": "2026-12-22T00:46:43+00:00", "event": "aar", "task_id": "T-014", "result": "PASS", "aar": "docs/aar/T-014/ops-proof-loop3.md"}
+{"ts": "2026-12-22T01:14:32+00:00", "event": "aar", "task_id": "T-012", "result": "BLOCKED", "aar": "docs/aar/T-012/signoff-proof-loop3.md"}
+{"ts": "2026-12-22T01:14:39+00:00", "event": "aar", "task_id": "T-013", "result": "PASS", "aar": "docs/aar/T-013/identity-proof-loop3.md"}
+{"ts": "2026-12-22T02:07:17+00:00", "event": "aar", "task_id": "T-012", "result": "PASS", "aar": "docs/aar/T-012/signoff-proof-loop4.md"}

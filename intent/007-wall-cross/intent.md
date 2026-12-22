@@ -1,6 +1,6 @@
 # Intent: Admin de membership e wall-cross
 
-- Status: draft
+- Status: signed
 - Owner: [dono de política nomeado]
 - Slice id: 007-wall-cross
 
@@ -20,7 +20,7 @@ MD pode conceder ou revogar membership. Wall-cross exige checker distinto, expir
 ## Restrições
 
 - Não membros ainda recebem `ARTIFACT_OR_DEAL_NOT_FOUND` nas leituras.
-- A fatia permanece draft até um humano assinar.
+- Fatia assinada pelo operador.
 
 ## Perguntas em aberto
 

@@ -46,7 +46,7 @@
     },
     {
       "id": "oidc-idp",
-      "use": "JWKS ou chave publica do IdP da boutique. Ainda nao escolhido.",
+      "use": "IdP OIDC local em loopback http://127.0.0.1:8788; JWKS em /jwks. Chave privada em data/idp/.",
       "offline_standin": "tests/test_oauth.py"
     },
     {
