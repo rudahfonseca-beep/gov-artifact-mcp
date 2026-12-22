@@ -1,0 +1,12 @@
+{
+  "wave_id": "2026-12-21T212356+0000",
+  "task_id": "T-012",
+  "team_id": "signoff",
+  "title": "Assinar intents 001-008",
+  "proof": "humano altera Status: draft para signed em intent/*/intent.md",
+  "human_gate": true,
+  "loop": 3,
+  "catalog": "ops/mission/catalog.json",
+  "memory": "ops/mission/memory.json",
+  "aar_template": "docs/aar/TEMPLATE.md"
+}

@@ -2,6 +2,9 @@
 # Escopo do projeto: [mcp_servers], [plugins], [permission], [mcp] max_output_bytes.
 # [compat.claude] e [sandbox] ficam na config de usuário/managed — ver docs/sdlc-workflow.md.
 
+[plugins]
+enabled = ["pstack"]
+
 [permission]
 # deny > ask > allow. Não acrescente deny amplo de Bash; ele engoliria allows de git/make.
 allow = [

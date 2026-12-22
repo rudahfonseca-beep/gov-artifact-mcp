@@ -96,6 +96,15 @@ Os agentes testadores da geração 0 sobem um servidor demo em loopback, executa
 
 `improve` grava `agents/improvements/generation-0.md`. `next` copia os agentes anteriores, acrescenta os testes nomeados no parecer e grava `agents/generations/1/manifest.json`. Para um único agente: `--agent g0-chinese-wall`.
 
+## Mission harness
+
+O user goal esta em `ops/mission/goal.json`. O orquestrador despacha times, grava memoria em `ops/mission/memory.json` e exige um AAR por tarefa em `docs/aar/`.
+
+```powershell
+.\.venv\Scripts\python.exe -m agents.orchestrator status
+.\.venv\Scripts\python.exe -m agents.orchestrator loop --max-loops 2
+```
+
 ## Testes
 
 ```powershell

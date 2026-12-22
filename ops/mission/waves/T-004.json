@@ -1,0 +1,12 @@
+{
+  "wave_id": "2026-12-21T212037+0000",
+  "task_id": "T-004",
+  "team_id": "protocol",
+  "title": "Provar endurecimento MCP 2026-07-28",
+  "proof": "pytest tests/test_hardening.py tests/test_http_auth.py",
+  "human_gate": false,
+  "loop": 1,
+  "catalog": "ops/mission/catalog.json",
+  "memory": "ops/mission/memory.json",
+  "aar_template": "docs/aar/TEMPLATE.md"
+}

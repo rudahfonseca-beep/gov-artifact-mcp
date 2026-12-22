@@ -1,0 +1,12 @@
+{
+  "wave_id": "2026-12-21T212302+0000",
+  "task_id": "T-010",
+  "team_id": "analytics",
+  "title": "Provar DuckDB sem bypass de membership",
+  "proof": "pytest tests/test_analytics.py tests/test_tester_generation.py",
+  "human_gate": false,
+  "loop": 1,
+  "catalog": "ops/mission/catalog.json",
+  "memory": "ops/mission/memory.json",
+  "aar_template": "docs/aar/TEMPLATE.md"
+}

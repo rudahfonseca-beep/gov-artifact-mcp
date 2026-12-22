@@ -1,0 +1,220 @@
+{
+  "goal": {
+    "goal_id": "UG-001",
+    "title": "Servidor MCP governado da boutique",
+    "user_goal": "Operar um servidor MCP em loopback que persiste financial_spread, trading_comps e debt_maturity sob Chinese Wall, vault, linhagem Decimal, publicacao four-eyes e auditoria em cadeia de hashes. Producao usa OAuth/IdP; tokens demo so com GOV_DEMO=1. Sem cockpit e sem MCP Apps.",
+    "source": "PLAN.md",
+    "acceptance": [
+      "Token invalido falha. analyst_A lista somente Atlas. Leituras de Boreal permanecem ARTIFACT_OR_DEAL_NOT_FOUND.",
+      "Spread CVM de fixture ou snapshot fecha o balanco e pina VERSAO / CON / IND / escala.",
+      "trading_comps e debt_maturity publicam por four-eyes, so Decimal, com linhagem de celula.",
+      "Wall-cross expira. A auditoria de compliance permanece so metadados.",
+      "DuckDB nao contorna membership.",
+      "Os testes rodam sem rede."
+    ],
+    "out_of_scope": [
+      "UI de cockpit",
+      "MCP Apps",
+      "CIMD/SEP-990 salvo se um IdP exigir",
+      "bind em rede compartilhada",
+      "Docker como requisito",
+      "Cedar/OpenFGA/OpenBao",
+      "runtime OpenLineage",
+      "Inspect AI",
+      "video"
+    ]
+  },
+  "updated_at": "2026-12-22T00:46:43+00:00",
+  "done": 12,
+  "total": 14,
+  "tasks": [
+    {
+      "id": "T-001",
+      "team": "wall",
+      "title": "Provar ACL Chinese Wall e erros opacos",
+      "depends_on": [],
+      "proof": "pytest tests/test_acl.py tests/test_http_bearer.py",
+      "human_gate": false,
+      "result": "PASS",
+      "aar": "docs/aar/T-001/wall-proof-loop1.md",
+      "loops": 1,
+      "ready": false
+    },
+    {
+      "id": "T-002",
+      "team": "wall",
+      "title": "Provar vault e scrubber",
+      "depends_on": [],
+      "proof": "pytest tests/test_scrubber.py",
+      "human_gate": false,
+      "result": "PASS",
+      "aar": "docs/aar/T-002/wall-proof-loop1.md",
+      "loops": 1,
+      "ready": false
+    },
+    {
+      "id": "T-003",
+      "team": "wall",
+      "title": "Provar four-eyes e cadeia de auditoria",
+      "depends_on": [
+        "T-001"
+      ],
+      "proof": "pytest tests/test_publish_audit.py",
+      "human_gate": false,
+      "result": "PASS",
+      "aar": "docs/aar/T-003/wall-proof-loop1.md",
+      "loops": 1,
+      "ready": false
+    },
+    {
+      "id": "T-004",
+      "team": "protocol",
+      "title": "Provar endurecimento MCP 2026-07-28",
+      "depends_on": [],
+      "proof": "pytest tests/test_hardening.py tests/test_http_auth.py",
+      "human_gate": false,
+      "result": "PASS",
+      "aar": "docs/aar/T-004/protocol-proof-loop1.md",
+      "loops": 1,
+      "ready": false
+    },
+    {
+      "id": "T-005",
+      "team": "identity",
+      "title": "Provar OAuth/JWT e modo demo",
+      "depends_on": [],
+      "proof": "pytest tests/test_oauth.py",
+      "human_gate": false,
+      "result": "PASS",
+      "aar": "docs/aar/T-005/identity-proof-loop1.md",
+      "loops": 1,
+      "ready": false
+    },
+    {
+      "id": "T-006",
+      "team": "ingest",
+      "title": "Provar ingestao CVM hasheada CON/IND",
+      "depends_on": [],
+      "proof": "pytest tests/test_cvm_ingest.py tests/test_spread.py",
+      "human_gate": false,
+      "result": "PASS",
+      "aar": "docs/aar/T-006/ingest-proof-loop1.md",
+      "loops": 1,
+      "ready": false
+    },
+    {
+      "id": "T-007",
+      "team": "comps",
+      "title": "Provar trading_comps com snapshot de preco",
+      "depends_on": [
+        "T-006"
+      ],
+      "proof": "pytest tests/test_comps_debt.py",
+      "human_gate": false,
+      "result": "PASS",
+      "aar": "docs/aar/T-007/comps-proof-loop1.md",
+      "loops": 1,
+      "ready": false
+    },
+    {
+      "id": "T-008",
+      "team": "debt",
+      "title": "Provar debt_maturity e pins SGS",
+      "depends_on": [
+        "T-006"
+      ],
+      "proof": "pytest tests/test_sgs.py tests/test_comps_debt.py",
+      "human_gate": false,
+      "result": "PASS",
+      "aar": "docs/aar/T-008/debt-proof-loop1.md",
+      "loops": 1,
+      "ready": false
+    },
+    {
+      "id": "T-009",
+      "team": "wallcross",
+      "title": "Provar wall-cross com expiracao",
+      "depends_on": [
+        "T-001"
+      ],
+      "proof": "pytest tests/test_wall_cross.py",
+      "human_gate": false,
+      "result": "PASS",
+      "aar": "docs/aar/T-009/wallcross-proof-loop1.md",
+      "loops": 1,
+      "ready": false
+    },
+    {
+      "id": "T-010",
+      "team": "analytics",
+      "title": "Provar DuckDB sem bypass de membership",
+      "depends_on": [
+        "T-003"
+      ],
+      "proof": "pytest tests/test_analytics.py tests/test_tester_generation.py",
+      "human_gate": false,
+      "result": "PASS",
+      "aar": "docs/aar/T-010/analytics-proof-loop1.md",
+      "loops": 1,
+      "ready": false
+    },
+    {
+      "id": "T-011",
+      "team": "sdlc",
+      "title": "Fechar lint, test e eval do SDLC",
+      "depends_on": [
+        "T-010"
+      ],
+      "proof": "python scripts/sdlc.py lint && python scripts/sdlc.py test && python scripts/sdlc.py eval",
+      "human_gate": false,
+      "result": "PASS",
+      "aar": "docs/aar/T-011/sdlc-proof-loop1.md",
+      "loops": 1,
+      "ready": false
+    },
+    {
+      "id": "T-012",
+      "team": "signoff",
+      "title": "Assinar intents 001-008",
+      "depends_on": [
+        "T-011"
+      ],
+      "proof": "humano altera Status: draft para signed em intent/*/intent.md",
+      "human_gate": true,
+      "result": "BLOCKED",
+      "aar": "docs/aar/T-012/signoff-proof-loop2.md",
+      "loops": 2,
+      "ready": true
+    },
+    {
+      "id": "T-013",
+      "team": "identity",
+      "title": "Escolher e configurar o IdP da boutique",
+      "depends_on": [
+        "T-005"
+      ],
+      "proof": "operador define GOV_OIDC_* e sobe serve sem GOV_DEMO=1",
+      "human_gate": true,
+      "result": "BLOCKED",
+      "aar": "docs/aar/T-013/identity-proof-loop2.md",
+      "loops": 2,
+      "ready": true
+    },
+    {
+      "id": "T-014",
+      "team": "ops",
+      "title": "Habilitar pstack no harness do agente",
+      "depends_on": [],
+      "proof": "plugin pstack instalado e enabled; skills pstack visiveis na sessao",
+      "human_gate": true,
+      "result": "PASS",
+      "aar": "docs/aar/T-014/ops-proof-loop3.md",
+      "loops": 3,
+      "ready": false
+    }
+  ],
+  "blockers": [
+    "T-012",
+    "T-013"
+  ]
+}

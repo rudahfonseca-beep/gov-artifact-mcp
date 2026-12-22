@@ -1,0 +1,12 @@
+{
+  "wave_id": "2026-12-21T212204+0000",
+  "task_id": "T-007",
+  "team_id": "comps",
+  "title": "Provar trading_comps com snapshot de preco",
+  "proof": "pytest tests/test_comps_debt.py",
+  "human_gate": false,
+  "loop": 1,
+  "catalog": "ops/mission/catalog.json",
+  "memory": "ops/mission/memory.json",
+  "aar_template": "docs/aar/TEMPLATE.md"
+}

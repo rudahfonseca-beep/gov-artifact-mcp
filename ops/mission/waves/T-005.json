@@ -1,0 +1,12 @@
+{
+  "wave_id": "2026-12-21T212037+0000",
+  "task_id": "T-005",
+  "team_id": "identity",
+  "title": "Provar OAuth/JWT e modo demo",
+  "proof": "pytest tests/test_oauth.py",
+  "human_gate": false,
+  "loop": 1,
+  "catalog": "ops/mission/catalog.json",
+  "memory": "ops/mission/memory.json",
+  "aar_template": "docs/aar/TEMPLATE.md"
+}
